@@ -89,7 +89,7 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
     showDialog(
       context: context,
       barrierDismissible: true,
-      barrierColor: Colors.black.withOpacity(0.9),
+      barrierColor: Colors.black.withValues(alpha: (0.9 )),
       builder: (BuildContext context) {
         return Dialog(
           backgroundColor: Colors.transparent,
@@ -123,10 +123,10 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
                     const Color(0xff0D0D0D),
                   ],
                 ),
-                border: Border.all(color: color.withOpacity(0.3), width: 2),
+                border: Border.all(color: color.withValues(alpha: (0.3 )), width: 2),
                 boxShadow: [
                   BoxShadow(
-                    color: color.withOpacity(0.3),
+                    color: color.withValues(alpha: (0.3 )),
                     blurRadius: 30,
                     spreadRadius: 5,
                   ),
@@ -147,8 +147,8 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                             colors: [
-                              color.withOpacity(0.2),
-                              color.withOpacity(0.05),
+                              color.withValues(alpha: (0.2 )),
+                              color.withValues(alpha: (0.05 )),
                             ],
                           ),
                         ),
@@ -172,7 +172,7 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
                                 padding: const EdgeInsets.all(8),
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: Colors.white.withOpacity(0.1),
+                                  color: Colors.white.withValues(alpha: (0.1 )),
                                 ),
                                 child: const Icon(Icons.close, color: Colors.white70, size: 20),
                               ),
@@ -191,12 +191,12 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
                               fit: BoxFit.contain,
                               errorBuilder: (context, error, stackTrace) {
                                 return Container(
-                                  color: Colors.white.withOpacity(0.05),
+                                  color: Colors.white.withValues(alpha: (0.05 )),
                                   child: Center(
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
-                                        Icon(Icons.image_not_supported, size: 64, color: color.withOpacity(0.5)),
+                                        Icon(Icons.image_not_supported, size: 64, color: color.withValues(alpha: (0.5 ))),
                                         const SizedBox(height: 16),
                                         Text(
                                           "Certificate Image Preview",
@@ -347,7 +347,7 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               gradient: RadialGradient(
-                colors: [color.withOpacity(opacity), color.withOpacity(opacity * 0.5), Colors.transparent],
+                colors: [color.withValues(alpha: (opacity )), color.withValues(alpha: (opacity * 0.5 )), Colors.transparent],
                 stops: const [0.0, 0.5, 1.0],
               ),
             ),
@@ -402,8 +402,8 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(50),
-              color: Colors.white.withOpacity(0.03),
-              border: Border.all(color: Colors.white.withOpacity(0.1)),
+              color: Colors.white.withValues(alpha: (0.03 )),
+              border: Border.all(color: Colors.white.withValues(alpha: (0.1 ))),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -419,9 +419,9 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
-            gradient: LinearGradient(colors: [Colors.cyanAccent.withOpacity(0.2), Colors.blueAccent.withOpacity(0.1)]),
+            gradient: LinearGradient(colors: [Colors.cyanAccent.withValues(alpha: (0.2 )), Colors.blueAccent.withValues(alpha: (0.1 ))]),
             borderRadius: BorderRadius.circular(50),
-            border: Border.all(color: Colors.cyanAccent.withOpacity(0.3)),
+            border: Border.all(color: Colors.cyanAccent.withValues(alpha: (0.3 ))),
           ),
           child: const Row(
             mainAxisSize: MainAxisSize.min,
@@ -458,16 +458,17 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 300),
               margin: const EdgeInsets.only(bottom: 24),
-              transform: Matrix4.identity()..translate(isHovered ? 8.0 : 0.0, isHovered ? -4.0 : 0.0),
+              // ignore: deprecated_member_use
+              transform: Matrix4.identity()..translate(0.0, 0.0),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(20),
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [Colors.white.withOpacity(isHovered ? 0.08 : 0.04), Colors.white.withOpacity(isHovered ? 0.04 : 0.02)],
+                  colors: [Colors.white.withValues(alpha: (0.04 )), Colors.white.withValues(alpha: (0.02 ))],
                 ),
-                border: Border.all(color: isHovered ? project.color.withOpacity(0.5) : Colors.white.withOpacity(0.08), width: isHovered ? 1.5 : 1),
-                boxShadow: [BoxShadow(color: project.color.withOpacity(isHovered ? 0.15 : 0), blurRadius: isHovered ? 24 : 0, offset: const Offset(0, 8))],
+                border: Border.all(color: Colors.white.withValues(alpha: (0.08 )), width: 1),
+                boxShadow: [BoxShadow(color: project.color.withValues(alpha: (0 )), blurRadius: 0, offset: const Offset(0, 8))],
               ),
               child: Padding(
                 padding: const EdgeInsets.all(24),
@@ -493,15 +494,15 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
     width: 48, height: 48,
     decoration: BoxDecoration(
       shape: BoxShape.circle,
-      gradient: LinearGradient(colors: [color.withOpacity(isHovered ? 0.3 : 0.2), color.withOpacity(isHovered ? 0.2 : 0.1)]),
-      border: Border.all(color: color.withOpacity(isHovered ? 0.8 : 0.4), width: 2),
+      gradient: LinearGradient(colors: [color.withValues(alpha: (isHovered ? 0.3 : 0.2 )), color.withValues(alpha: (isHovered ? 0.2 : 0.1 ))]),
+      border: Border.all(color: color.withValues(alpha: (isHovered ? 0.8 : 0.4 )), width: 2),
     ),
-    child: Icon(Icons.code, color: color.withOpacity(isHovered ? 1 : 0.7), size: 24),
+    child: Icon(Icons.code, color: color.withValues(alpha: (isHovered ? 1 : 0.7 )), size: 24),
   );
 
   Widget _buildProjectImage(Project project) => ClipRRect(
     borderRadius: BorderRadius.circular(16),
-    child: Container(width: 80, height: 80, decoration: BoxDecoration(gradient: LinearGradient(colors: [Colors.white.withOpacity(0.1), Colors.white.withOpacity(0.05)])),
+    child: Container(width: 80, height: 80, decoration: BoxDecoration(gradient: LinearGradient(colors: [Colors.white.withValues(alpha: (0.1 )), Colors.white.withValues(alpha: (0.05 ))])),
         child: Image.asset(project.imagePath, fit: BoxFit.cover, errorBuilder: (_, __, ___) => Icon(Icons.code, color: project.color, size: 40))),
   );
 
@@ -510,18 +511,18 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
     children: [
       Row(children: [
         Expanded(child: Text(project.title, style: TextStyle(color: isHovered ? project.color : Colors.white, fontSize: 20, fontWeight: FontWeight.bold, letterSpacing: -0.5))),
-        Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4), decoration: BoxDecoration(color: project.color.withOpacity(0.15), borderRadius: BorderRadius.circular(20)),
+        Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4), decoration: BoxDecoration(color: project.color.withValues(alpha: (0.15 )), borderRadius: BorderRadius.circular(20)),
             child: Text(project.category, style: TextStyle(color: project.color, fontSize: 11, fontWeight: FontWeight.w500))),
       ]),
       const SizedBox(height: 8),
       Text(project.subtitle, style: const TextStyle(color: Colors.white70, fontSize: 14)),
       const SizedBox(height: 12),
-      Text(project.description, style: TextStyle(color: Colors.white.withOpacity(0.6), fontSize: 13, height: 1.5), maxLines: 2, overflow: TextOverflow.ellipsis),
+      Text(project.description, style: TextStyle(color: Colors.white.withValues(alpha: (0.6 )), fontSize: 13, height: 1.5), maxLines: 2, overflow: TextOverflow.ellipsis),
       const SizedBox(height: 12),
       const SizedBox(height: 12),
       Wrap(spacing: 8, runSpacing: 8, children: project.technologies.take(3).map((tech) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        decoration: BoxDecoration(color: Colors.white.withOpacity(0.05), borderRadius: BorderRadius.circular(12), border: Border.all(color: Colors.white.withOpacity(0.1))),
+        decoration: BoxDecoration(color: Colors.white.withValues(alpha: (0.05 )), borderRadius: BorderRadius.circular(12), border: Border.all(color: Colors.white.withValues(alpha: (0.1 )))),
         child: Text(tech, style: const TextStyle(color: Colors.cyanAccent, fontSize: 11, fontWeight: FontWeight.w500)),
       )).toList()),
     ],
@@ -529,7 +530,7 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
 
   Widget _buildArrowIcon(bool isHovered, Color color) => Container(
     width: 36, height: 36,
-    decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withOpacity(isHovered ? 0.1 : 0.05)),
+    decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: (isHovered ? 0.1 : 0.05 ))),
     child: Icon(Icons.arrow_forward_rounded, color: isHovered ? color : Colors.white38, size: 18),
   );
 
@@ -537,7 +538,7 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
     return GestureDetector(
       onTap: () { setState(() { _selectedProject = null; }); _popupController.reverse(); },
       child: Container(
-        color: Colors.black.withOpacity(0.85),
+        color: Colors.black.withValues(alpha: (0.85 )),
         child: Center(
           child: AnimatedBuilder(
             animation: _popupController,
@@ -553,8 +554,8 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(32),
                       gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [const Color(0xff1A1A1A), const Color(0xff0D0D0D)]),
-                      border: Border.all(color: project.color.withOpacity(0.3), width: 2),
-                      boxShadow: [BoxShadow(color: project.color.withOpacity(0.3), blurRadius: 30, spreadRadius: 5)],
+                      border: Border.all(color: project.color.withValues(alpha: (0.3 )), width: 2),
+                      boxShadow: [BoxShadow(color: project.color.withValues(alpha: (0.3 )), blurRadius: 30, spreadRadius: 5)],
                     ),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(32),
@@ -588,7 +589,7 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [project.color.withOpacity(0.3), project.color.withOpacity(0.1)],
+              colors: [project.color.withValues(alpha: (0.3 )), project.color.withValues(alpha: (0.1 ))],
             ),
           ),
           child: Center(
@@ -597,11 +598,11 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
               height: 120,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: (0.1 )),
                 border: Border.all(color: project.color, width: 3),
                 boxShadow: [
                   BoxShadow(
-                    color: project.color.withOpacity(0.3),
+                    color: project.color.withValues(alpha: (0.3 )),
                     blurRadius: 20,
                     spreadRadius: 5,
                   ),
@@ -623,8 +624,8 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
           child: Container(
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: Colors.black.withOpacity(0.6),
-              border: Border.all(color: Colors.white.withOpacity(0.2)),
+              color: Colors.black.withValues(alpha: (0.6 )),
+              border: Border.all(color: Colors.white.withValues(alpha: (0.2 ))),
             ),
             child: IconButton(
               icon: const Icon(Icons.close, color: Colors.white, size: 20),
@@ -653,7 +654,7 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
               const SizedBox(height: 8),
               Text(project.subtitle, style: TextStyle(color: project.color, fontSize: 16, fontWeight: FontWeight.w500)),
             ])),
-            Container(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6), decoration: BoxDecoration(color: project.color.withOpacity(0.15), borderRadius: BorderRadius.circular(20), border: Border.all(color: project.color.withOpacity(0.3))),
+            Container(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6), decoration: BoxDecoration(color: project.color.withValues(alpha: (0.15 )), borderRadius: BorderRadius.circular(20), border: Border.all(color: project.color.withValues(alpha: (0.3 )))),
                 child: Text(project.category, style: TextStyle(color: project.color, fontSize: 13, fontWeight: FontWeight.w500))),
           ]),
           const SizedBox(height: 24), const Divider(color: Colors.white12, height: 1), const SizedBox(height: 24),
@@ -661,14 +662,14 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
           // Image Carousel
           if (project.images.isNotEmpty) ...[
             Stack(children: [
-              Container(height: 250, width: double.infinity, decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), gradient: LinearGradient(colors: [project.color.withOpacity(0.2), project.color.withOpacity(0.05)])),
+              Container(height: 250, width: double.infinity, decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), gradient: LinearGradient(colors: [project.color.withValues(alpha: (0.2 )), project.color.withValues(alpha: (0.05 ))])),
                   child: ClipRRect(borderRadius: BorderRadius.circular(16), child: Image.asset(project.images[currentImageIndex], fit: BoxFit.cover, errorBuilder: (_, __, ___) => Center(child: Icon(Icons.image, size: 80, color: project.color))))),
               if (project.images.length > 1) ...[
                 Positioned(left: 16, top: 100, child: GestureDetector(onTap: () => setState(() { currentImageIndex = (currentImageIndex - 1 + project.images.length) % project.images.length; }),
-                    child: Container(padding: const EdgeInsets.all(8), decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.black.withOpacity(0.6)), child: Icon(Icons.chevron_left, color: project.color)))),
+                    child: Container(padding: const EdgeInsets.all(8), decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.black.withValues(alpha: (0.6 ))), child: Icon(Icons.chevron_left, color: project.color)))),
                 Positioned(right: 16, top: 100, child: GestureDetector(onTap: () => setState(() { currentImageIndex = (currentImageIndex + 1) % project.images.length; }),
-                    child: Container(padding: const EdgeInsets.all(8), decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.black.withOpacity(0.6)), child: Icon(Icons.chevron_right, color: project.color)))),
-                Positioned(bottom: 16, left: 0, right: 0, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: List.generate(project.images.length, (index) => Container(margin: const EdgeInsets.symmetric(horizontal: 4), width: 8, height: 8, decoration: BoxDecoration(shape: BoxShape.circle, color: currentImageIndex == index ? project.color : Colors.white.withOpacity(0.5)))))),
+                    child: Container(padding: const EdgeInsets.all(8), decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.black.withValues(alpha: (0.6 ))), child: Icon(Icons.chevron_right, color: project.color)))),
+                Positioned(bottom: 16, left: 0, right: 0, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: List.generate(project.images.length, (index) => Container(margin: const EdgeInsets.symmetric(horizontal: 4), width: 8, height: 8, decoration: BoxDecoration(shape: BoxShape.circle, color: currentImageIndex == index ? project.color : Colors.white.withValues(alpha: (0.5 ))))))),
               ],
             ]),
             const SizedBox(height: 24),
@@ -691,7 +692,7 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
           const Text("Technologies Used", style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600)),
           const SizedBox(height: 12),
           Wrap(spacing: 10, runSpacing: 10, children: project.technologies.map((tech) => Container(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-              decoration: BoxDecoration(gradient: LinearGradient(colors: [project.color.withOpacity(0.1), project.color.withOpacity(0.05)]), borderRadius: BorderRadius.circular(25), border: Border.all(color: project.color.withOpacity(0.3))),
+              decoration: BoxDecoration(gradient: LinearGradient(colors: [project.color.withValues(alpha: (0.1 )), project.color.withValues(alpha: (0.05 ))]), borderRadius: BorderRadius.circular(25), border: Border.all(color: project.color.withValues(alpha: (0.3 )))),
               child: Text(tech, style: const TextStyle(color: Colors.cyanAccent, fontSize: 13, fontWeight: FontWeight.w500)))).toList()),
           const SizedBox(height: 24),
 
@@ -701,9 +702,9 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
             const SizedBox(height: 12),
             Wrap(spacing: 15, runSpacing: 15, children: project.certificates.map((cert) => GestureDetector(
               onTap: () => _showCertificateDialog(context, cert, project.color),
-              child: Container(width: 180, padding: const EdgeInsets.all(12), decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: Colors.white.withOpacity(0.03), border: Border.all(color: project.color.withOpacity(0.2))),
+              child: Container(width: 180, padding: const EdgeInsets.all(12), decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: Colors.white.withValues(alpha: (0.03 )), border: Border.all(color: project.color.withValues(alpha: (0.2 )))),
                   child: Column(children: [
-                    Container(height: 100, width: double.infinity, decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), color: project.color.withOpacity(0.1)),
+                    Container(height: 100, width: double.infinity, decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), color: project.color.withValues(alpha: (0.1 ))),
                         child: ClipRRect(borderRadius: BorderRadius.circular(8), child: Image.asset(cert.imagePath, fit: BoxFit.cover, errorBuilder: (_, __, ___) => Icon(Icons.verified, size: 40, color: project.color)))),
                     const SizedBox(height: 8),
                     Text(cert.name, style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600), textAlign: TextAlign.center),
@@ -715,7 +716,7 @@ class _ProjectScreenState extends State<ProjectScreen> with TickerProviderStateM
 
           // Action Buttons
           Row(children: [
-            Expanded(child: ElevatedButton(style: ElevatedButton.styleFrom(backgroundColor: Colors.transparent, padding: const EdgeInsets.symmetric(vertical: 14), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)), side: BorderSide(color: project.color.withOpacity(0.5))),
+            Expanded(child: ElevatedButton(style: ElevatedButton.styleFrom(backgroundColor: Colors.transparent, padding: const EdgeInsets.symmetric(vertical: 14), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)), side: BorderSide(color: project.color.withValues(alpha: (0.5 )))),
                 onPressed: () async { final uri = Uri.parse(project.githubUrl); if (await canLaunchUrl(uri)) await launchUrl(uri, mode: LaunchMode.externalApplication); },
                 child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [Icon(Icons.code, size: 18, color: project.color), const SizedBox(width: 8), Text("View GitHub", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500))]))),
             const SizedBox(width: 16),

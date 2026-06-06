@@ -13,7 +13,7 @@ class FlowingLinesPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.white.withOpacity(0.02 - scrollProgress * 0.01)
+      ..color = Colors.white.withValues(alpha: (0.02 - scrollProgress * 0.01 ))
       ..strokeWidth = 1.0
       ..style = PaintingStyle.stroke;
 
@@ -42,7 +42,8 @@ class FlowingLinesPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(FlowingLinesPainter oldDelegate) {
-    return oldDelegate.animation != animation ||
-        oldDelegate.scrollProgress != scrollProgress;
+    // Optimize by checking if values changed significantly
+    return (oldDelegate.animation.value - animation.value).abs() > 0.01 ||
+        (oldDelegate.scrollProgress - scrollProgress).abs() > 0.01;
   }
 }

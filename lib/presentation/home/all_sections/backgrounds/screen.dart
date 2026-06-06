@@ -11,7 +11,7 @@ class DynamicGridPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.cyanAccent.withOpacity(0.03 - scrollProgress * 0.02)
+      ..color = Colors.cyanAccent.withValues(alpha: (0.03 - scrollProgress * 0.02 ))
       ..strokeWidth = 1 - scrollProgress * 0.5
       ..style = PaintingStyle.stroke;
 
@@ -43,7 +43,7 @@ class DotMatrixPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.cyanAccent.withOpacity(0.04 * (0.5 + animation.value * 0.5))
+      ..color = Colors.cyanAccent.withValues(alpha: (0.04 * (0.5 + animation.value * 0.5) ))
       ..style = PaintingStyle.fill;
 
     final spacing = 30.0;
@@ -53,7 +53,7 @@ class DotMatrixPainter extends CustomPainter {
       for (double y = spacing / 2; y < size.height; y += spacing) {
         final opacity = (sin(x * 0.05 + animation.value * 2 * pi) *
             cos(y * 0.05 + animation.value * 2 * pi) + 1) / 2;
-        paint.color = Colors.cyanAccent.withOpacity(0.02 * opacity * (1 - scrollProgress * 0.5));
+        paint.color = Colors.cyanAccent.withValues(alpha: (0.02 * opacity * (1 - scrollProgress * 0.5) ));
         canvas.drawCircle(Offset(x, y), radius, paint);
       }
     }
@@ -75,7 +75,7 @@ class WavePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.cyanAccent.withOpacity(0.05 - scrollProgress * 0.03)
+      ..color = Colors.cyanAccent.withValues(alpha: (0.05 - scrollProgress * 0.03 ))
       ..strokeWidth = 1.5
       ..style = PaintingStyle.stroke;
 
@@ -115,7 +115,7 @@ class FlowingLinesPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.purpleAccent.withOpacity(0.04 - scrollProgress * 0.02)
+      ..color = Colors.purpleAccent.withValues(alpha: (0.04 - scrollProgress * 0.02 ))
       ..strokeWidth = 2
       ..style = PaintingStyle.stroke;
 
@@ -150,9 +150,6 @@ class NebulaPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..style = PaintingStyle.fill
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 50);
 
     for (int i = 0; i < 3; i++) {
       final centerX = size.width * (0.2 + sin(animation.value * 2 * pi + i) * 0.1);
@@ -163,8 +160,8 @@ class NebulaPainter extends CustomPainter {
         center: Alignment(centerX / size.width * 2 - 1, centerY / size.height * 2 - 1),
         radius: radius / size.width,
         colors: [
-          Colors.cyanAccent.withOpacity(0.03 - scrollProgress * 0.01),
-          Colors.purpleAccent.withOpacity(0.02 - scrollProgress * 0.01),
+          Colors.cyanAccent.withValues(alpha: (0.03 - scrollProgress * 0.01 )),
+          Colors.purpleAccent.withValues(alpha: (0.02 - scrollProgress * 0.01 )),
           Colors.transparent,
         ],
         stops: const [0.0, 0.5, 1.0],
@@ -184,6 +181,7 @@ class NebulaPainter extends CustomPainter {
 
 class StaticParticlePainter extends CustomPainter {
   final Random random = Random(42);
+  // ignore: library_private_types_in_public_api
   final List<_Particle> particles = [];
 
   StaticParticlePainter() {
@@ -199,7 +197,7 @@ class StaticParticlePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.white.withOpacity(0.03)
+      ..color = Colors.white.withValues(alpha: (0.03 ))
       ..style = PaintingStyle.fill;
 
     for (var particle in particles) {

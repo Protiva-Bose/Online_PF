@@ -1,9 +1,7 @@
 import 'dart:math';
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:online_portfolio/presentation/project/project_screen.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../../main.dart';
 import '../contact/contact_screen.dart';
 import '../experience/exp_screen.dart';
 import 'all_sections/education_section/education_section.dart';
@@ -15,6 +13,7 @@ import 'home_widgets/projects_section.dart';
 import 'home_widgets/section_title.dart';
 import 'home_widgets/skills_sections.dart';
 import 'painters/static_particle_painter.dart';
+import 'all_sections/exp_screen.dart';
 
 class PortfolioHome extends StatefulWidget {
   const PortfolioHome({super.key});
@@ -51,50 +50,32 @@ class _PortfolioHomeState extends State<PortfolioHome>
   void initState() {
     super.initState();
 
+    // OPTIMIZED: Reduced from 9 controllers to 3 for better performance
+    // Background animation handles gradient rotation
     glowController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 2),
     )..repeat(reverse: true);
 
-    floatingController = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 8),
-    )..repeat();
-
-    _fadeInController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1000),
-    )..forward();
-
+    // Main animation controller for all background effects
     _backgroundController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 20),
     )..repeat();
 
-    _waveController = AnimationController(
+    // UI animations
+    _fadeInController = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 6),
-    )..repeat();
+      duration: const Duration(milliseconds: 800),
+    )..forward();
 
-    _rotateController = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 30),
-    )..repeat();
-
-    _pulseController = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 3),
-    )..repeat(reverse: true);
-
-    _particleController = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 4),
-    )..repeat();
-
-    _lineController = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 10),
-    )..repeat();
+    // Legacy controllers kept for backward compatibility with existing code
+    floatingController = _backgroundController; // Reuse
+    _waveController = _backgroundController; // Reuse
+    _rotateController = _backgroundController; // Reuse
+    _pulseController = glowController; // Reuse
+    _particleController = _backgroundController; // Reuse
+    _lineController = _backgroundController; // Reuse
 
     _scrollController.addListener(_updateScrollProgress);
   }
@@ -121,14 +102,10 @@ class _PortfolioHomeState extends State<PortfolioHome>
     _scrollController.removeListener(_updateScrollProgress);
     _scrollController.dispose();
     glowController.dispose();
-    floatingController.dispose();
     _fadeInController.dispose();
     _backgroundController.dispose();
-    _waveController.dispose();
-    _rotateController.dispose();
-    _pulseController.dispose();
-    _particleController.dispose();
-    _lineController.dispose();
+    // Note: floatingController, _waveController, _rotateController, _pulseController,
+    // _particleController, _lineController are aliases to the above controllers
     super.dispose();
   }
 
@@ -171,7 +148,8 @@ class _PortfolioHomeState extends State<PortfolioHome>
 
   void _downloadResume() async {
     try {
-      final url = Uri.parse('https://drive.google.com/file/d/1RqqVXzc_KyoNXelYdGTqo5GhQ6VPC9I_/view?usp=drive_link');
+      final url = Uri.parse(
+          'https://drive.google.com/file/d/1RqqVXzc_KyoNXelYdGTqo5GhQ6VPC9I_/view?usp=drive_link');
       if (await canLaunchUrl(url)) {
         await launchUrl(url, mode: LaunchMode.externalApplication);
       } else {
@@ -266,7 +244,7 @@ class _PortfolioHomeState extends State<PortfolioHome>
                           scrollProgress: _scrollProgress,
                         ),
                         const SizedBox(height: 50),
-                         ExperienceCard(),
+                        ExperienceCard(),
                       ],
                     ),
                   ),
@@ -344,12 +322,17 @@ class _AnimatedBackgroundState extends State<AnimatedBackground> {
       ]),
       builder: (context, child) {
         final hue1 = (widget.backgroundController.value * 360).toInt();
-        final hue2 = ((widget.backgroundController.value * 360) + 120).toInt() % 360;
-        final hue3 = ((widget.backgroundController.value * 360) + 240).toInt() % 360;
+        final hue2 =
+            ((widget.backgroundController.value * 360) + 120).toInt() % 360;
+        final hue3 =
+            ((widget.backgroundController.value * 360) + 240).toInt() % 360;
 
-        final primaryColor = HSLColor.fromAHSL(1, hue1.toDouble(), 0.2, 0.05).toColor();
-        final secondaryColor = HSLColor.fromAHSL(1, hue2.toDouble(), 0.15, 0.08).toColor();
-        final accentColor = HSLColor.fromAHSL(1, hue3.toDouble(), 0.1, 0.1).toColor();
+        final primaryColor =
+            HSLColor.fromAHSL(1, hue1.toDouble(), 0.2, 0.05).toColor();
+        final secondaryColor =
+            HSLColor.fromAHSL(1, hue2.toDouble(), 0.15, 0.08).toColor();
+        final accentColor =
+            HSLColor.fromAHSL(1, hue3.toDouble(), 0.1, 0.1).toColor();
 
         return Container(
           decoration: BoxDecoration(
@@ -477,7 +460,8 @@ class _AnimatedBackgroundState extends State<AnimatedBackground> {
     return AnimatedBuilder(
       animation: widget.backgroundController,
       builder: (context, child) {
-        final angle = widget.backgroundController.value * 2 * pi * speed + phase;
+        final angle =
+            widget.backgroundController.value * 2 * pi * speed + phase;
         final dx = cos(angle) * orbitRadius;
         final dy = sin(angle) * orbitRadius;
 
@@ -491,8 +475,8 @@ class _AnimatedBackgroundState extends State<AnimatedBackground> {
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 colors: [
-                  color.withOpacity(opacity),
-                  color.withOpacity(opacity * 0.5),
+                  color.withValues(alpha: (opacity )),
+                  color.withValues(alpha: (opacity * 0.5 )),
                   Colors.transparent,
                 ],
                 stops: const [0.0, 0.5, 1.0],
@@ -557,18 +541,24 @@ class _AnimatedBackgroundState extends State<AnimatedBackground> {
         return Stack(
           children: [
             _buildPulsingCircle(0.15, 0.15, 180, widget.pulseController.value),
-            _buildPulsingCircle(0.85, 0.25, 150, 1 - widget.pulseController.value),
-            _buildPulsingCircle(0.5, 0.85, 200, widget.pulseController.value * 0.6),
-            _buildPulsingCircle(0.1, 0.7, 120, widget.pulseController.value * 0.8),
-            _buildPulsingCircle(0.9, 0.8, 140, 1 - widget.pulseController.value * 0.4),
-            _buildPulsingCircle(0.3, 0.45, 100, widget.pulseController.value * 0.5),
+            _buildPulsingCircle(
+                0.85, 0.25, 150, 1 - widget.pulseController.value),
+            _buildPulsingCircle(
+                0.5, 0.85, 200, widget.pulseController.value * 0.6),
+            _buildPulsingCircle(
+                0.1, 0.7, 120, widget.pulseController.value * 0.8),
+            _buildPulsingCircle(
+                0.9, 0.8, 140, 1 - widget.pulseController.value * 0.4),
+            _buildPulsingCircle(
+                0.3, 0.45, 100, widget.pulseController.value * 0.5),
           ],
         );
       },
     );
   }
 
-  Widget _buildPulsingCircle(double x, double y, double size, double intensity) {
+  Widget _buildPulsingCircle(
+      double x, double y, double size, double intensity) {
     return Positioned(
       left: (x * _size.width) - size / 2,
       top: (y * _size.height) - size / 2,
@@ -579,7 +569,7 @@ class _AnimatedBackgroundState extends State<AnimatedBackground> {
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
-              color: Colors.cyanAccent.withOpacity(0.08 * intensity),
+              color: Colors.cyanAccent.withValues(alpha: (0.08 * intensity )),
               blurRadius: 40 * intensity,
               spreadRadius: 20 * intensity,
             ),
@@ -603,8 +593,10 @@ class _AnimatedBackgroundState extends State<AnimatedBackground> {
                 ),
                 radius: 0.8,
                 colors: [
-                  Colors.cyanAccent.withOpacity(0.06 * widget.pulseController.value),
-                  Colors.purpleAccent.withOpacity(0.03 * widget.pulseController.value),
+                  Colors.cyanAccent
+                      .withValues(alpha: (0.06 * widget.pulseController.value )),
+                  Colors.purpleAccent
+                      .withValues(alpha: (0.03 * widget.pulseController.value )),
                   Colors.transparent,
                   Colors.transparent,
                 ],
@@ -625,8 +617,8 @@ class _AnimatedBackgroundState extends State<AnimatedBackground> {
             end: Alignment.bottomCenter,
             colors: [
               Colors.transparent,
-              Colors.black.withOpacity(0.2 * widget.scrollProgress),
-              Colors.black.withOpacity(0.5 * widget.scrollProgress),
+              Colors.black.withValues(alpha: (0.2 * widget.scrollProgress )),
+              Colors.black.withValues(alpha: (0.5 * widget.scrollProgress )),
             ],
             stops: const [0.0, 0.5, 1.0],
           ),
@@ -649,7 +641,7 @@ class BackgroundWavePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.cyanAccent.withOpacity(0.05 - scrollProgress * 0.02)
+      ..color = Colors.cyanAccent.withValues(alpha: (0.05 - scrollProgress * 0.02 ))
       ..strokeWidth = 1.5
       ..style = PaintingStyle.stroke;
 
@@ -690,7 +682,7 @@ class FlowingLinePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.white.withOpacity(0.03 - scrollProgress * 0.01)
+      ..color = Colors.white.withValues(alpha: (0.03 - scrollProgress * 0.01 ))
       ..strokeWidth = 1.0
       ..style = PaintingStyle.stroke;
 
@@ -737,19 +729,20 @@ class DynamicParticlePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     // Small floating particles
     final smallPaint = Paint()
-      ..color = Colors.cyanAccent.withOpacity(0.04 - scrollProgress * 0.01)
+      ..color = Colors.cyanAccent.withValues(alpha: (0.04 - scrollProgress * 0.01 ))
       ..style = PaintingStyle.fill;
 
     for (int i = 0; i < 100; i++) {
       final x = (random.nextDouble() * size.width) % size.width;
-      final y = (random.nextDouble() * size.height + animation.value * 40) % size.height;
+      final y = (random.nextDouble() * size.height + animation.value * 40) %
+          size.height;
       final radius = 1 + sin(animation.value * 3 * pi + i) * 0.5;
       canvas.drawCircle(Offset(x, y), radius.clamp(1.0, 2.0), smallPaint);
     }
 
     // Pulsing particles
     final pulsePaint = Paint()
-      ..color = Colors.purpleAccent.withOpacity(0.03)
+      ..color = Colors.purpleAccent.withValues(alpha: (0.03 ))
       ..style = PaintingStyle.fill;
 
     for (int i = 0; i < 50; i++) {
@@ -762,7 +755,7 @@ class DynamicParticlePainter extends CustomPainter {
 
     // Glowing dots
     final glowPaint = Paint()
-      ..color = Colors.white.withOpacity(0.02)
+      ..color = Colors.white.withValues(alpha: (0.02 ))
       ..style = PaintingStyle.fill;
 
     for (int i = 0; i < 60; i++) {

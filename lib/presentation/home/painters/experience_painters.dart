@@ -9,7 +9,7 @@ class AnimatedGridPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.cyanAccent.withOpacity(0.05)
+      ..color = Colors.cyanAccent.withValues(alpha: (0.05 ))
       ..strokeWidth = 0.5
       ..style = PaintingStyle.stroke;
 
@@ -38,7 +38,7 @@ class FloatingParticlePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.cyanAccent.withOpacity(0.08)
+      ..color = Colors.cyanAccent.withValues(alpha: (0.08 ))
       ..style = PaintingStyle.fill;
 
     for (int i = 0; i < 100; i++) {

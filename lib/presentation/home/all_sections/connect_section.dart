@@ -137,7 +137,7 @@ class _SmartFooterState extends State<SmartFooter> with TickerProviderStateMixin
               child: Text(
                 "Have a project in mind? Let's bring it to life",
                 style: TextStyle(
-                  color: Colors.white60.withOpacity(1 - widget.scrollProgress * 0.2),
+                  color: Colors.white60.withValues(alpha: (1 - widget.scrollProgress * 0.2 )),
                   fontSize: 18,
                 ),
               ),
@@ -170,6 +170,7 @@ class _SmartFooterState extends State<SmartFooter> with TickerProviderStateMixin
           duration: const Duration(milliseconds: 300),
           curve: Curves.easeOutCubic,
           transform: Matrix4.identity()
+            // ignore: deprecated_member_use
             ..translate(0, _hoveredIndex == index ? -10 : 0),
           child: Column(
             children: [
@@ -181,19 +182,19 @@ class _SmartFooterState extends State<SmartFooter> with TickerProviderStateMixin
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: _hoveredIndex == index
-                        ? [link.color.withOpacity(0.3), link.color.withOpacity(0.1)]
-                        : [Colors.white.withOpacity(0.05), Colors.white.withOpacity(0.02)],
+                        ? [link.color.withValues(alpha: (0.3 )), link.color.withValues(alpha: (0.1 ))]
+                        : [Colors.white.withValues(alpha: (0.05 )), Colors.white.withValues(alpha: (0.02 ))],
                   ),
                   border: Border.all(
                     color: _hoveredIndex == index
-                        ? link.color.withOpacity(0.8)
-                        : Colors.white.withOpacity(0.1),
+                        ? link.color.withValues(alpha: (0.8 ))
+                        : Colors.white.withValues(alpha: (0.1 )),
                     width: _hoveredIndex == index ? 2 : 1,
                   ),
                   boxShadow: [
                     BoxShadow(
                       color: _hoveredIndex == index
-                          ? link.color.withOpacity(0.4)
+                          ? link.color.withValues(alpha: (0.4 ))
                           : Colors.transparent,
                       blurRadius: _hoveredIndex == index ? 20 : 0,
                       spreadRadius: _hoveredIndex == index ? 5 : 0,
@@ -241,8 +242,8 @@ class _SmartFooterState extends State<SmartFooter> with TickerProviderStateMixin
           gradient: LinearGradient(
             colors: [
               Colors.transparent,
-              Colors.cyanAccent.withOpacity(_isHovered ? 0.8 : 0.3),
-              Colors.purpleAccent.withOpacity(_isHovered ? 0.8 : 0.3),
+              Colors.cyanAccent.withValues(alpha: (_isHovered ? 0.8 : 0.3 )),
+              Colors.purpleAccent.withValues(alpha: (_isHovered ? 0.8 : 0.3 )),
               Colors.transparent,
             ],
           ),

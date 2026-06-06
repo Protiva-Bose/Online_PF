@@ -13,7 +13,7 @@ class ProjectGridPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.cyanAccent.withOpacity(0.03 - scrollProgress * 0.02)
+      ..color = Colors.cyanAccent.withValues(alpha: (0.03 - scrollProgress * 0.02 ))
       ..strokeWidth = 1 - scrollProgress * 0.5
       ..style = PaintingStyle.stroke;
 
@@ -48,7 +48,7 @@ class ProjectWavePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.cyanAccent.withOpacity(0.05 - scrollProgress * 0.03)
+      ..color = Colors.cyanAccent.withValues(alpha: (0.05 - scrollProgress * 0.03 ))
       ..strokeWidth = 1.5
       ..style = PaintingStyle.stroke;
 
@@ -90,7 +90,7 @@ class ProjectParticlePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.cyanAccent.withOpacity(0.04)
+      ..color = Colors.cyanAccent.withValues(alpha: (0.04 ))
       ..style = PaintingStyle.fill;
 
     for (int i = 0; i < 80; i++) {

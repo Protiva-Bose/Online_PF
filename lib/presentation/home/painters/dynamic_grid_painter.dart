@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
 
 class DynamicGridPainter extends CustomPainter {
@@ -13,7 +12,7 @@ class DynamicGridPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.cyanAccent.withOpacity(0.03 - scrollProgress * 0.02)
+      ..color = Colors.cyanAccent.withValues(alpha: (0.03 - scrollProgress * 0.02 ))
       ..strokeWidth = 1 - scrollProgress * 0.5
       ..style = PaintingStyle.stroke;
 

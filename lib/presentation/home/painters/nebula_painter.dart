@@ -29,20 +29,22 @@ class NebulaPainter extends CustomPainter {
         center: Alignment(shiftX / size.width, shiftY / size.height),
         radius: 0.8,
         colors: [
-          Colors.cyanAccent.withOpacity(0.02 - scrollProgress * 0.01),
-          Colors.purpleAccent.withOpacity(0.01 - scrollProgress * 0.005),
+          Colors.cyanAccent.withValues(alpha: (0.02 - scrollProgress * 0.01 )),
+          Colors.purpleAccent.withValues(alpha: (0.01 - scrollProgress * 0.005 )),
           Colors.transparent,
         ],
         stops: const [0.0, 0.5, 1.0],
-      ).createShader(Rect.fromCircle(center: Offset(centerX + shiftX, centerY + shiftY), radius: radius));
+      ).createShader(Rect.fromCircle(
+          center: Offset(centerX + shiftX, centerY + shiftY), radius: radius));
 
-      canvas.drawCircle(Offset(centerX + shiftX, centerY + shiftY), radius, paint);
+      canvas.drawCircle(
+          Offset(centerX + shiftX, centerY + shiftY), radius, paint);
     }
   }
 
   @override
   bool shouldRepaint(NebulaPainter oldDelegate) {
-    return oldDelegate.animation != animation ||
-        oldDelegate.scrollProgress != scrollProgress;
+    return (oldDelegate.animation.value - animation.value).abs() > 0.02 ||
+        (oldDelegate.scrollProgress - scrollProgress).abs() > 0.02;
   }
 }

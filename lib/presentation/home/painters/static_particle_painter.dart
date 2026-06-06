@@ -9,7 +9,7 @@ class StaticParticlePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.white.withOpacity(0.03)
+      ..color = Colors.white.withValues(alpha: (0.03 ))
       ..style = PaintingStyle.fill;
 
     for (int i = 0; i < 150; i++) {
@@ -20,7 +20,7 @@ class StaticParticlePainter extends CustomPainter {
     }
 
     // Add some larger, slightly brighter particles
-    paint.color = Colors.cyanAccent.withOpacity(0.02);
+    paint.color = Colors.cyanAccent.withValues(alpha: (0.02 ));
     for (int i = 0; i < 30; i++) {
       final x = random.nextDouble() * size.width;
       final y = random.nextDouble() * size.height;

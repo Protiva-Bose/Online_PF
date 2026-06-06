@@ -1,8 +1,5 @@
 import 'dart:math';
-import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'contact_model.dart';
 import 'input_contact_data.dart';
 
 class ContactPage extends StatefulWidget {
@@ -256,8 +253,8 @@ class _ContactPageState extends State<ContactPage> with TickerProviderStateMixin
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 colors: [
-                  color.withOpacity(opacity),
-                  color.withOpacity(opacity * 0.5),
+                  color.withValues(alpha: (opacity )),
+                  color.withValues(alpha: (opacity * 0.5 )),
                   Colors.transparent,
                 ],
                 stops: const [0.0, 0.5, 1.0],
@@ -327,7 +324,7 @@ class _ContactPageState extends State<ContactPage> with TickerProviderStateMixin
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
-              color: Colors.cyanAccent.withOpacity(0.1 * intensity),
+              color: Colors.cyanAccent.withValues(alpha: (0.1 * intensity )),
               blurRadius: 30 * intensity,
               spreadRadius: 10 * intensity,
             ),
@@ -350,7 +347,7 @@ class _ContactPageState extends State<ContactPage> with TickerProviderStateMixin
                 radius: 1.5,
                 colors: [
                   Colors.transparent,
-                  Colors.cyanAccent.withOpacity(0.02),
+                  Colors.cyanAccent.withValues(alpha: (0.02 )),
                   Colors.transparent,
                 ],
                 stops: const [0.0, 0.5, 1.0],
@@ -371,8 +368,8 @@ class _ContactPageState extends State<ContactPage> with TickerProviderStateMixin
             end: Alignment.bottomCenter,
             colors: [
               Colors.transparent,
-              Colors.black.withOpacity(0.2 * _scrollProgress),
-              Colors.black.withOpacity(0.4 * _scrollProgress),
+              Colors.black.withValues(alpha: (0.2 * _scrollProgress )),
+              Colors.black.withValues(alpha: (0.4 * _scrollProgress )),
             ],
           ),
         ),
@@ -397,8 +394,8 @@ class _ContactPageState extends State<ContactPage> with TickerProviderStateMixin
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(50),
-              color: Colors.white.withOpacity(0.03),
-              border: Border.all(color: Colors.white.withOpacity(0.1)),
+              color: Colors.white.withValues(alpha: (0.03 )),
+              border: Border.all(color: Colors.white.withValues(alpha: (0.1 ))),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -437,10 +434,10 @@ class _ContactPageState extends State<ContactPage> with TickerProviderStateMixin
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [Colors.cyanAccent.withOpacity(0.2), Colors.purpleAccent.withOpacity(0.1)],
+                colors: [Colors.cyanAccent.withValues(alpha: (0.2 )), Colors.purpleAccent.withValues(alpha: (0.1 ))],
               ),
               borderRadius: BorderRadius.circular(50),
-              border: Border.all(color: Colors.cyanAccent.withOpacity(0.3)),
+              border: Border.all(color: Colors.cyanAccent.withValues(alpha: (0.3 ))),
             ),
             child: const Row(
               mainAxisSize: MainAxisSize.min,
@@ -491,7 +488,7 @@ class _ContactPageState extends State<ContactPage> with TickerProviderStateMixin
               ContactData.getContactIntro(),
               style: TextStyle(
                 fontSize: 18,
-                color: Colors.white70.withOpacity(0.8),
+                color: Colors.white70.withValues(alpha: (0.8 )),
                 height: 1.6,
               ),
             ),
@@ -541,9 +538,9 @@ class _ContactPageState extends State<ContactPage> with TickerProviderStateMixin
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
             gradient: LinearGradient(
-              colors: [Colors.white.withOpacity(0.03), Colors.white.withOpacity(0.01)],
+              colors: [Colors.white.withValues(alpha: (0.03 )), Colors.white.withValues(alpha: (0.01 ))],
             ),
-            border: Border.all(color: Colors.white.withOpacity(0.05)),
+            border: Border.all(color: Colors.white.withValues(alpha: (0.05 ))),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -604,17 +601,17 @@ class ContactInfoCard extends StatelessWidget {
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: [
-                      Colors.white.withOpacity(0.05),
-                      Colors.white.withOpacity(0.02),
+                      Colors.white.withValues(alpha: (0.05 )),
+                      Colors.white.withValues(alpha: (0.02 )),
                     ],
                   ),
                   border: Border.all(
-                    color: color.withOpacity(0.3),
+                    color: color.withValues(alpha: (0.3 )),
                     width: 1.5,
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: color.withOpacity(0.1),
+                      color: color.withValues(alpha: (0.1 )),
                       blurRadius: 20,
                       spreadRadius: 5,
                     ),
@@ -629,8 +626,8 @@ class ContactInfoCard extends StatelessWidget {
                         shape: BoxShape.circle,
                         gradient: LinearGradient(
                           colors: [
-                            color.withOpacity(0.2),
-                            color.withOpacity(0.1),
+                            color.withValues(alpha: (0.2 )),
+                            color.withValues(alpha: (0.1 )),
                           ],
                         ),
                       ),
@@ -668,7 +665,7 @@ class ContactInfoCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(20),
-                        color: color.withOpacity(0.1),
+                        color: color.withValues(alpha: (0.1 )),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -727,7 +724,7 @@ class AdvancedContactParticlePainter extends CustomPainter {
       final y = (random.nextDouble() * size.height + animation.value * 30) % size.height;
 
       final opacity = (0.02 + sin(animation.value * 2 * pi + seed) * 0.01) * (1 - scrollProgress * 0.3);
-      paint.color = Colors.cyanAccent.withOpacity(opacity);
+      paint.color = Colors.cyanAccent.withValues(alpha: (opacity ));
 
       final radius = 1 + sin(animation.value * 3 * pi + seed) * 0.5;
       canvas.drawCircle(Offset(x, y), radius.clamp(1.0, 2.0), paint);
@@ -744,13 +741,13 @@ class AdvancedContactParticlePainter extends CustomPainter {
       final pulseIntensity = (sin(pulseAnimation.value * 2 * pi + i) + 1) / 2;
       final opacity = (0.03 + pulseIntensity * 0.04) * (1 - scrollProgress * 0.2);
 
-      paint.color = Colors.purpleAccent.withOpacity(opacity);
+      paint.color = Colors.purpleAccent.withValues(alpha: (opacity ));
       final radius = 2 + pulseIntensity * 3;
       canvas.drawCircle(Offset(x, y), radius, paint);
 
       // Draw glow around pulsing particles
       if (pulseIntensity > 0.7) {
-        paint.color = Colors.cyanAccent.withOpacity(opacity * 0.5);
+        paint.color = Colors.cyanAccent.withValues(alpha: (opacity * 0.5 ));
         canvas.drawCircle(Offset(x, y), radius * 2, paint);
       }
     }
@@ -767,7 +764,7 @@ class AdvancedContactParticlePainter extends CustomPainter {
       final y = center.dy + orbitRadius * sin(angle) * 0.7;
 
       final opacity = 0.04 + sin(angle * 2) * 0.02;
-      paint.color = Colors.blueAccent.withOpacity(opacity * (1 - scrollProgress * 0.3));
+      paint.color = Colors.blueAccent.withValues(alpha: (opacity * (1 - scrollProgress * 0.3) ));
 
       final radius = 2 + sin(animation.value * 4 * pi + i) * 1;
       canvas.drawCircle(Offset(x, y), radius.clamp(1.5, 3.0), paint);
@@ -784,14 +781,14 @@ class AdvancedContactParticlePainter extends CustomPainter {
       final twinkle = (sin(waveAnimation.value * 3 * pi + i) + 1) / 2;
       final opacity = (0.01 + twinkle * 0.03) * (1 - scrollProgress * 0.4);
 
-      paint.color = Colors.white.withOpacity(opacity);
+      paint.color = Colors.white.withValues(alpha: (opacity ));
       final radius = 1 + twinkle * 1.5;
       canvas.drawCircle(Offset(x, y), radius, paint);
 
       // Add cross for brighter stars
       if (twinkle > 0.6) {
         final crossPaint = Paint()
-          ..color = Colors.cyanAccent.withOpacity(opacity * 0.5)
+          ..color = Colors.cyanAccent.withValues(alpha: (opacity * 0.5 ))
           ..strokeWidth = 0.5
           ..style = PaintingStyle.stroke;
 
@@ -818,7 +815,7 @@ class ContactWavePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.cyanAccent.withOpacity(0.04 - scrollProgress * 0.02)
+      ..color = Colors.cyanAccent.withValues(alpha: (0.04 - scrollProgress * 0.02 ))
       ..strokeWidth = 1.5
       ..style = PaintingStyle.stroke;
 
@@ -879,7 +876,7 @@ class ConnectingLinesPainter extends CustomPainter {
         final distance = (points[i] - points[j]).distance;
         if (distance < 150) {
           final opacity = (1 - distance / 150) * 0.015 * (1 - scrollProgress * 0.5);
-          paint.color = Colors.cyanAccent.withOpacity(opacity);
+          paint.color = Colors.cyanAccent.withValues(alpha: (opacity ));
           canvas.drawLine(points[i], points[j], paint);
         }
       }

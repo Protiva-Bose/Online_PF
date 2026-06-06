@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:online_portfolio/utils/responsive.dart';
 import 'section_title.dart';
 
 class AboutSection extends StatelessWidget {
@@ -13,23 +14,32 @@ class AboutSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = Responsive.isMobile(context);
     return Container(
       key: aboutKey,
-      padding: const EdgeInsets.symmetric(horizontal: 80),
+      padding: Responsive.getPadding(context),
       child: Column(
         children: [
           SectionTitle(
             title: "ABOUT ME",
             scrollProgress: scrollProgress,
           ),
-          const SizedBox(height: 50),
-          Row(
-            children: [
-              Expanded(child: _buildAboutCard()),
-              const SizedBox(width: 50),
-              Expanded(child: _buildStatsCard()),
-            ],
-          ),
+          SizedBox(height: 50),
+          isMobile
+              ? Column(
+                  children: [
+                    _buildAboutCard(),
+                    SizedBox(height: 30),
+                    _buildStatsCard(context),
+                  ],
+                )
+              : Row(
+                  children: [
+                    Expanded(child: _buildAboutCard()),
+                    SizedBox(width: 50),
+                    Expanded(child: _buildStatsCard(context)),
+                  ],
+                ),
         ],
       ),
     );
@@ -44,11 +54,11 @@ class AboutSection extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Colors.white.withOpacity(0.05),
-            Colors.white.withOpacity(0.02),
+            Colors.white.withValues(alpha: (0.05 )),
+            Colors.white.withValues(alpha: (0.02 )),
           ],
         ),
-        border: Border.all(color: Colors.white.withOpacity(0.08)),
+        border: Border.all(color: Colors.white.withValues(alpha: (0.08 ))),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,10 +66,10 @@ class AboutSection extends StatelessWidget {
           Row(
             children: [
               Icon(Icons.person_outline, color: Colors.cyanAccent, size: 28),
-              const SizedBox(width: 12),
-              const Text(
+              // const SizedBox(width: 12),
+              Text(
                 "Who Am I?",
-                style: TextStyle(
+                  style: TextStyle(
                   color: Colors.white,
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
@@ -67,8 +77,8 @@ class AboutSection extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 25),
-          const Text(
+           SizedBox(height: 25),
+           Text(
             "I am a final-year B.Sc. student in Computer Science and Engineering at NITER, with a strong passion for Flutter and Dart app development. I have been actively working on mobile and web application development and enjoy building clean, responsive, and user-friendly digital experiences.",
             style: TextStyle(
               color: Colors.white70,
@@ -76,11 +86,11 @@ class AboutSection extends StatelessWidget {
               height: 1.6,
             ),
           ),
-          const SizedBox(height: 30),
+           SizedBox(height: 30),
           _buildInfoRow(Icons.email_outlined, "protiva.bose06@example.com"),
-          const SizedBox(height: 15),
+           SizedBox(height: 15),
           _buildInfoRow(Icons.location_on_outlined, "Dhaka, Bangladesh"),
-          const SizedBox(height: 15),
+           SizedBox(height: 15),
           _buildInfoRow(Icons.school_outlined, "NITER, CSE (Final Year)"),
         ],
       ),
@@ -91,7 +101,7 @@ class AboutSection extends StatelessWidget {
     return Row(
       children: [
         Icon(icon, color: Colors.cyanAccent, size: 20),
-        const SizedBox(width: 12),
+        // const SizedBox(width: 12),
         Text(
           text,
           style: const TextStyle(color: Colors.white60, fontSize: 14),
@@ -100,13 +110,15 @@ class AboutSection extends StatelessWidget {
     );
   }
 
-  Widget _buildStatsCard() {
+  Widget _buildStatsCard(BuildContext context) {
     final stats = [
       {"value": "15+", "label": "Projects Completed"},
       {"value": "1+", "label": "Years Experience"},
       {"value": "12+", "label": "Happy Clients"},
       {"value": "24/7", "label": "Support"},
     ];
+
+    final crossAxisCount = Responsive.getGridCrossAxisCount(context);
 
     return Container(
       padding: const EdgeInsets.all(40),
@@ -116,17 +128,17 @@ class AboutSection extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Colors.white.withOpacity(0.05),
-            Colors.white.withOpacity(0.02),
+            Colors.white.withValues(alpha: (0.05 )),
+            Colors.white.withValues(alpha: (0.02 )),
           ],
         ),
-        border: Border.all(color: Colors.white.withOpacity(0.08)),
+        border: Border.all(color: Colors.white.withValues(alpha: (0.08 ))),
       ),
       child: GridView.builder(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: crossAxisCount,
           crossAxisSpacing: 20,
           mainAxisSpacing: 20,
           childAspectRatio: 1.2,
@@ -136,11 +148,11 @@ class AboutSection extends StatelessWidget {
           return Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20),
-              color: Colors.white.withOpacity(0.02),
-              border: Border.all(color: Colors.white.withOpacity(0.05)),
+              color: Colors.white.withValues(alpha: (0.02 )),
+              border: Border.all(color: Colors.white.withValues(alpha: (0.05 ))),
             ),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 Text(
                   stats[index]["value"]!,
@@ -149,15 +161,17 @@ class AboutSection extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                     color: Colors.cyanAccent,
                   ),
+                  overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(height: 8),
                 Text(
                   stats[index]["label"]!,
                   style: const TextStyle(
-                    color: Colors.white60,
+                    color: Colors.white70,
                     fontSize: 14,
                   ),
-                ),
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                )
               ],
             ),
           );

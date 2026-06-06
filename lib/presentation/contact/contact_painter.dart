@@ -50,8 +50,8 @@ class ContactParticlePainter extends CustomPainter {
         center: Alignment(0, 0),
         radius: 1.0,
         colors: [
-          clouds[i].withOpacity(0.04 - scrollProgress * 0.01),
-          clouds[i].withOpacity(0.02 - scrollProgress * 0.005),
+          clouds[i].withValues(alpha: (0.04 - scrollProgress * 0.01 )),
+          clouds[i].withValues(alpha: (0.02 - scrollProgress * 0.005 )),
           Colors.transparent,
         ],
         stops: const [0.0, 0.5, 1.0],
@@ -86,7 +86,7 @@ class ContactParticlePainter extends CustomPainter {
       }
 
       final opacity = 0.03 * (1 - scrollProgress * 0.3);
-      paint.color = Colors.cyanAccent.withOpacity(opacity);
+      paint.color = Colors.cyanAccent.withValues(alpha: (opacity ));
       canvas.drawPath(path, paint);
 
       // Draw spiral particles
@@ -96,7 +96,7 @@ class ContactParticlePainter extends CustomPainter {
         final y = center.dy + r * sin(angle);
 
         final particlePaint = Paint()
-          ..color = Colors.cyanAccent.withOpacity(0.05)
+          ..color = Colors.cyanAccent.withValues(alpha: (0.05 ))
           ..style = PaintingStyle.fill;
 
         canvas.drawCircle(Offset(x, y), 2, particlePaint);
@@ -119,20 +119,20 @@ class ContactParticlePainter extends CustomPainter {
       final endY = startY + size.height * 0.2;
 
       final opacity = (1 - progress) * 0.06;
-      paint.color = Colors.white.withOpacity(opacity);
+      paint.color = Colors.white.withValues(alpha: (opacity ));
 
       // Draw shooting star trail
       for (double t = 0; t <= 1; t += 0.1) {
         final x = startX + (endX - startX) * t;
         final y = startY + (endY - startY) * t;
         final trailOpacity = opacity * (1 - t);
-        paint.color = Colors.white.withOpacity(trailOpacity);
+        paint.color = Colors.white.withValues(alpha: (trailOpacity ));
         canvas.drawLine(Offset(x, y), Offset(x + 5, y + 5), paint);
       }
 
       // Draw head of shooting star
       final headPaint = Paint()
-        ..color = Colors.cyanAccent.withOpacity(opacity)
+        ..color = Colors.cyanAccent.withValues(alpha: (opacity ))
         ..style = PaintingStyle.fill;
       canvas.drawCircle(Offset(endX, endY), 3, headPaint);
     }
@@ -148,14 +148,14 @@ class ContactParticlePainter extends CustomPainter {
       final y = size.height / 2 + orbitRadius * sin(angle) * 0.6; // Elliptical orbit
 
       final opacity = 0.04 + sin(angle * 3) * 0.02;
-      paint.color = Colors.cyanAccent.withOpacity(opacity * (1 - scrollProgress * 0.3));
+      paint.color = Colors.cyanAccent.withValues(alpha: (opacity * (1 - scrollProgress * 0.3) ));
 
       final radius = 2 + sin(animation.value * 5 * pi + i) * 1;
       canvas.drawCircle(Offset(x, y), radius.clamp(1.5, 3.0), paint);
 
       // Draw orbit trail
       final trailPaint = Paint()
-        ..color = Colors.cyanAccent.withOpacity(0.01)
+        ..color = Colors.cyanAccent.withValues(alpha: (0.01 ))
         ..style = PaintingStyle.stroke
         ..strokeWidth = 0.5;
 
@@ -181,11 +181,9 @@ class ContactParticlePainter extends CustomPainter {
       final length = 50 + random.nextDouble() * 100;
       final angle = animation.value * 2 * pi + i;
 
-      final endX = startX + cos(angle) * length;
-      final endY = startY + sin(angle) * length;
 
       final opacity = 0.02 + sin(animation.value * 3 * pi + i) * 0.01;
-      paint.color = Colors.cyanAccent.withOpacity(opacity);
+      paint.color = Colors.cyanAccent.withValues(alpha: (opacity ));
 
       // Animated dash effect
       final dashProgress = (animation.value * 2 + i * 0.1) % 1.0;
@@ -215,7 +213,7 @@ class ContactParticlePainter extends CustomPainter {
       final radius = 50 + ring * 40 + (animation.value * 2 * pi * 100) % 40;
       final opacity = 0.03 * (1 - (radius / size.width)) * (1 - scrollProgress * 0.5);
 
-      paint.color = Colors.cyanAccent.withOpacity(opacity);
+      paint.color = Colors.cyanAccent.withValues(alpha: (opacity ));
 
       // Draw pulsing ring
       canvas.drawCircle(center, radius, paint);
@@ -227,7 +225,7 @@ class ContactParticlePainter extends CustomPainter {
         final y = center.dy + radius * sin(angle);
 
         final particlePaint = Paint()
-          ..color = Colors.cyanAccent.withOpacity(0.05)
+          ..color = Colors.cyanAccent.withValues(alpha: (0.05 ))
           ..style = PaintingStyle.fill;
 
         canvas.drawCircle(Offset(x, y), 2, particlePaint);

@@ -13,7 +13,7 @@ class WavePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.cyanAccent.withOpacity(0.05 - scrollProgress * 0.03)
+      ..color = Colors.cyanAccent.withValues(alpha: (0.05 - scrollProgress * 0.03 ))
       ..strokeWidth = 1.5 - scrollProgress * 0.5
       ..style = PaintingStyle.stroke;
 
@@ -39,7 +39,8 @@ class WavePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(WavePainter oldDelegate) {
-    return oldDelegate.animation != animation ||
-        oldDelegate.scrollProgress != scrollProgress;
+    // Only repaint if animation or scrollProgress changes significantly
+    return (oldDelegate.animation.value - animation.value).abs() > 0.01 ||
+        (oldDelegate.scrollProgress - scrollProgress).abs() > 0.01;
   }
 }

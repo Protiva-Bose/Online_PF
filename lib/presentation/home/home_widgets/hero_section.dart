@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:online_portfolio/utils/responsive.dart';
 
 class HeroSection extends StatelessWidget {
   final AnimationController glowController;
@@ -17,33 +18,47 @@ class HeroSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = Responsive.isMobile(context) || Responsive.isTablet(context);
+
     return FadeTransition(
       opacity: fadeInController,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 60),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+        padding: Responsive.getPadding(context),
+        child: isMobile
+            ? Column(
                 children: [
-                  _buildHeroBadge(),
-                  const SizedBox(height: 25),
-                  _buildHeroTitle(),
-                  const SizedBox(height: 25),
-                  _buildHeroSubtitle(),
-                  const SizedBox(height: 30),
-                  _buildHeroDescription(),
-                  const SizedBox(height: 45),
-                  _buildHeroButtons(),
+                  _buildAnimatedAvatar(),
+                  const SizedBox(height: 40),
+                  _buildHeroContent(context),
+                ],
+              )
+            : Row(
+                children: [
+                  Expanded(
+                    child: _buildHeroContent(context),
+                  ),
+                  if (!isMobile) const SizedBox(width: 60),
+                  if (!isMobile) _buildAnimatedAvatar(),
                 ],
               ),
-            ),
-            const SizedBox(width: 60),
-            _buildAnimatedAvatar(),
-          ],
-        ),
       ),
+    );
+  }
+
+  Widget _buildHeroContent(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildHeroBadge(),
+        const SizedBox(height: 25),
+        _buildHeroTitle(context),
+        const SizedBox(height: 25),
+        _buildHeroSubtitle(),
+        const SizedBox(height: 30),
+        _buildHeroDescription(context),
+        const SizedBox(height: 45),
+        _buildHeroButtons(context),
+      ],
     );
   }
 
@@ -53,9 +68,12 @@ class HeroSection extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(50),
         gradient: LinearGradient(
-          colors: [Colors.cyanAccent.withOpacity(0.15), Colors.purpleAccent.withOpacity(0.15)],
+          colors: [
+            Colors.cyanAccent.withValues(alpha: (0.15 )),
+            Colors.purpleAccent.withValues(alpha: (0.15 ))
+          ],
         ),
-        border: Border.all(color: Colors.cyanAccent.withOpacity(0.3)),
+        border: Border.all(color: Colors.cyanAccent.withValues(alpha: (0.3 ))),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -88,7 +106,13 @@ class HeroSection extends StatelessWidget {
     );
   }
 
-  Widget _buildHeroTitle() {
+  Widget _buildHeroTitle(BuildContext context) {
+    final titleFontSize = Responsive.getResponsiveFontSize(
+      context,
+      mobile: 32,
+      tablet: 48,
+      desktop: 85,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -109,10 +133,10 @@ class HeroSection extends StatelessWidget {
           shaderCallback: (bounds) => const LinearGradient(
             colors: [Color(0xFF00E5FF), Color(0xFFB388FF)],
           ).createShader(bounds),
-          child: const Text(
+          child: Text(
             "PROTIVA BOSE",
             style: TextStyle(
-              fontSize: 85,
+              fontSize: titleFontSize,
               fontWeight: FontWeight.bold,
               color: Colors.white,
               height: 1,
@@ -128,7 +152,7 @@ class HeroSection extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.03),
+        color: Colors.white.withValues(alpha: (0.03 )),
         borderRadius: BorderRadius.circular(10),
       ),
       child: const Text(
@@ -142,9 +166,10 @@ class HeroSection extends StatelessWidget {
     );
   }
 
-  Widget _buildHeroDescription() {
+  Widget _buildHeroDescription(BuildContext context) {
+    final isMobile = Responsive.isMobile(context);
     return SizedBox(
-      width: 550,
+      width: isMobile ? double.infinity : 550,
       child: const Text(
         "Passionate Flutter developer and final-year CSE student at NITER, focused on building modern, high-performance mobile and web applications with clean UI and smooth user experiences.",
         style: TextStyle(
@@ -156,12 +181,14 @@ class HeroSection extends StatelessWidget {
     );
   }
 
-  Widget _buildHeroButtons() {
-    return Row(
+  Widget _buildHeroButtons(BuildContext context) {
+    final isMobile = Responsive.isMobile(context);
+    return Wrap(
+      spacing: 20,
+      runSpacing: 20,
       children: [
         _buildPrimaryButton(),
-        const SizedBox(width: 20),
-        _buildSecondaryButton(),
+        if (!isMobile) _buildSecondaryButton(),
       ],
     );
   }
@@ -171,11 +198,11 @@ class HeroSection extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(50),
         gradient: LinearGradient(
-          colors: [Colors.cyanAccent, Colors.cyanAccent.withOpacity(0.8)],
+          colors: [Colors.cyanAccent, Colors.cyanAccent.withValues(alpha: (0.8 ))],
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.cyanAccent.withOpacity(0.4),
+            color: Colors.cyanAccent.withValues(alpha: (0.4 )),
             blurRadius: 20,
           ),
         ],
@@ -207,7 +234,7 @@ class HeroSection extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(50),
-        border: Border.all(color: Colors.white.withOpacity(0.3)),
+        border: Border.all(color: Colors.white.withValues(alpha: (0.3 ))),
       ),
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
@@ -246,13 +273,13 @@ class HeroSection extends StatelessWidget {
               shape: BoxShape.circle,
               gradient: LinearGradient(
                 colors: [
-                  Colors.cyanAccent.withOpacity(0.8),
-                  Colors.purpleAccent.withOpacity(0.8),
+                  Colors.cyanAccent.withValues(alpha: (0.8 )),
+                  Colors.purpleAccent.withValues(alpha: (0.8 )),
                 ],
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.cyanAccent.withOpacity(0.3),
+                  color: Colors.cyanAccent.withValues(alpha: (0.3 )),
                   blurRadius: 80,
                   spreadRadius: 20,
                 ),

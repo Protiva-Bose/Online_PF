@@ -14,7 +14,7 @@ class ContactParticlePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.cyanAccent.withOpacity(0.03 - scrollProgress * 0.01)
+      ..color = Colors.cyanAccent.withValues(alpha: (0.03 - scrollProgress * 0.01 ))
       ..style = PaintingStyle.fill;
 
     for (int i = 0; i < 60; i++) {

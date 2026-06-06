@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:online_portfolio/utils/responsive.dart';
 import '../input_data_home_screen/input_data.dart';
 import 'section_title.dart';
 
@@ -23,22 +24,23 @@ class ProjectsSection extends StatelessWidget {
             scrollProgress: scrollProgress,
           ),
           const SizedBox(height: 50),
-          _buildProjectsGrid(),
+          _buildProjectsGrid(context),
         ],
       ),
     );
   }
 
-  Widget _buildProjectsGrid() {
+  Widget _buildProjectsGrid(BuildContext context) {
     final projects = HomeData.getProjects();
+    final crossAxisCount = Responsive.getGridCrossAxisCount(context);
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 80),
+      padding: Responsive.getPadding(context),
       child: GridView.builder(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 3,
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: crossAxisCount,
           crossAxisSpacing: 30,
           mainAxisSpacing: 30,
           childAspectRatio: 0.9,
@@ -56,23 +58,24 @@ class ProjectsSection extends StatelessWidget {
       cursor: SystemMouseCursors.click,
       child: StatefulBuilder(
         builder: (context, setState) {
-          bool isHovered = false;
 
           return GestureDetector(
             onTap: () {},
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 300),
-              transform: Matrix4.identity()..translate(isHovered ? 0 : 0, isHovered ? -10 : 0),
+              transform: Matrix4.identity()
+                // ignore: deprecated_member_use
+                ..translate(0, 0),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(20),
                 gradient: LinearGradient(
                   colors: [
-                    Colors.white.withOpacity(isHovered ? 0.08 : 0.05),
-                    Colors.white.withOpacity(isHovered ? 0.04 : 0.02),
+                    Colors.white.withValues(alpha: (0.05 )),
+                    Colors.white.withValues(alpha: (0.02 )),
                   ],
                 ),
                 border: Border.all(
-                  color: isHovered ? Colors.cyanAccent.withOpacity(0.5) : Colors.white.withOpacity(0.08),
+                  color: Colors.white.withValues(alpha: (0.08 )),
                 ),
               ),
               child: Column(
@@ -86,14 +89,17 @@ class ProjectsSection extends StatelessWidget {
                         topRight: Radius.circular(20),
                       ),
                       gradient: LinearGradient(
-                        colors: [Colors.cyanAccent.withOpacity(0.2), Colors.purpleAccent.withOpacity(0.1)],
+                        colors: [
+                          Colors.cyanAccent.withValues(alpha: (0.2 )),
+                          Colors.purpleAccent.withValues(alpha: (0.1 ))
+                        ],
                       ),
                     ),
                     child: Center(
                       child: Icon(
                         Icons.code,
                         size: 60,
-                        color: Colors.cyanAccent.withOpacity(0.5),
+                        color: Colors.cyanAccent.withValues(alpha: (0.5 )),
                       ),
                     ),
                   ),
@@ -124,11 +130,13 @@ class ProjectsSection extends StatelessWidget {
                           const SizedBox(height: 15),
                           Wrap(
                             spacing: 8,
-                            children: (project["tech"] as List<String>).map((tech) {
+                            children:
+                                (project["tech"] as List<String>).map((tech) {
                               return Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 10, vertical: 4),
                                 decoration: BoxDecoration(
-                                  color: Colors.cyanAccent.withOpacity(0.1),
+                                  color: Colors.cyanAccent.withValues(alpha: (0.1 )),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Text(

@@ -1,5 +1,4 @@
 import 'dart:math';
-import 'dart:ui';
 import 'package:flutter/material.dart';
 
 import '../all_sections/backgrounds/screen.dart';
@@ -184,8 +183,8 @@ class AnimatedBackground extends StatelessWidget {
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 colors: [
-                  color.withOpacity(opacity),
-                  color.withOpacity(opacity * 0.5),
+                  color.withValues(alpha: (opacity )),
+                  color.withValues(alpha: (opacity * 0.5 )),
                   Colors.transparent,
                 ],
                 stops: const [0.0, 0.5, 1.0],
@@ -241,7 +240,7 @@ class AnimatedBackground extends StatelessWidget {
                 ),
                 radius: 0.6,
                 colors: [
-                  Colors.cyanAccent.withOpacity(0.08 * pulseController.value),
+                  Colors.cyanAccent.withValues(alpha: (0.08 * pulseController.value )),
                   Colors.transparent,
                   Colors.transparent,
                 ],
@@ -262,8 +261,8 @@ class AnimatedBackground extends StatelessWidget {
             end: Alignment.bottomCenter,
             colors: [
               Colors.transparent,
-              Colors.black.withOpacity(0.2 * scrollProgress),
-              Colors.black.withOpacity(0.4 * scrollProgress),
+              Colors.black.withValues(alpha: (0.2 * scrollProgress )),
+              Colors.black.withValues(alpha: (0.4 * scrollProgress )),
             ],
             stops: const [0.0, 0.5, 1.0],
           ),

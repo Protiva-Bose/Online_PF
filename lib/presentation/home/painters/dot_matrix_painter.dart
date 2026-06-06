@@ -14,7 +14,7 @@ class DotMatrixPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.cyanAccent.withOpacity(0.04 - scrollProgress * 0.02)
+      ..color = Colors.cyanAccent.withValues(alpha: (0.04 - scrollProgress * 0.02 ))
       ..style = PaintingStyle.fill;
 
     final dotSize = 1.5 - scrollProgress * 0.5;

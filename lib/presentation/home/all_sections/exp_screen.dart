@@ -1,6 +1,5 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class ExperienceCard extends StatefulWidget {
   const ExperienceCard({super.key});
@@ -98,6 +97,7 @@ class _ExperienceCardState extends State<ExperienceCard> with SingleTickerProvid
               width: 600,
               padding: const EdgeInsets.all(32),
               transform: Matrix4.identity()
+                // ignore: deprecated_member_use
                 ..translate(_isHovered ? 8 : 0, _isHovered ? -8 : 0),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(24),
@@ -105,19 +105,19 @@ class _ExperienceCardState extends State<ExperienceCard> with SingleTickerProvid
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
-                    Colors.white.withOpacity(_isHovered ? 0.08 : 0.04),
-                    Colors.white.withOpacity(_isHovered ? 0.04 : 0.02),
+                    Colors.white.withValues(alpha: (_isHovered ? 0.08 : 0.04 )),
+                    Colors.white.withValues(alpha: (_isHovered ? 0.04 : 0.02 )),
                   ],
                 ),
                 border: Border.all(
                   color: _isHovered
-                      ? Colors.cyanAccent.withOpacity(0.5)
-                      : Colors.white.withOpacity(0.08),
+                      ? Colors.cyanAccent.withValues(alpha: (0.5 ))
+                      : Colors.white.withValues(alpha: (0.08 )),
                   width: _isHovered ? 1.5 : 1,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.cyanAccent.withOpacity(_isHovered ? 0.2 : 0),
+                    color: Colors.cyanAccent.withValues(alpha: (_isHovered ? 0.2 : 0 )),
                     blurRadius: _isHovered ? 30 : 0,
                     spreadRadius: _isHovered ? 2 : 0,
                     offset: const Offset(0, 10),
@@ -136,12 +136,12 @@ class _ExperienceCardState extends State<ExperienceCard> with SingleTickerProvid
                           borderRadius: BorderRadius.circular(16),
                           gradient: LinearGradient(
                             colors: [
-                              Colors.cyanAccent.withOpacity(0.3),
-                              Colors.purpleAccent.withOpacity(0.2),
+                              Colors.cyanAccent.withValues(alpha: (0.3 )),
+                              Colors.purpleAccent.withValues(alpha: (0.2 )),
                             ],
                           ),
                           border: Border.all(
-                            color: Colors.cyanAccent.withOpacity(0.4),
+                            color: Colors.cyanAccent.withValues(alpha: (0.4 )),
                             width: 2,
                           ),
                         ),
@@ -187,10 +187,10 @@ class _ExperienceCardState extends State<ExperienceCard> with SingleTickerProvid
                           vertical: 6,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.cyanAccent.withOpacity(0.15),
+                          color: Colors.cyanAccent.withValues(alpha: (0.15 )),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                            color: Colors.cyanAccent.withOpacity(0.3),
+                            color: Colors.cyanAccent.withValues(alpha: (0.3 )),
                           ),
                         ),
                         child: Row(
@@ -233,8 +233,8 @@ class _ExperienceCardState extends State<ExperienceCard> with SingleTickerProvid
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(16),
-                      color: Colors.white.withOpacity(0.03),
-                      border: Border.all(color: Colors.white.withOpacity(0.05)),
+                      color: Colors.white.withValues(alpha: (0.03 )),
+                      border: Border.all(color: Colors.white.withValues(alpha: (0.05 ))),
                     ),
                     child: Row(
                       children: [
@@ -264,7 +264,7 @@ class _ExperienceCardState extends State<ExperienceCard> with SingleTickerProvid
                         Container(
                           width: 1,
                           height: 40,
-                          color: Colors.white.withOpacity(0.1),
+                          color: Colors.white.withValues(alpha: (0.1 )),
                         ),
                         Expanded(
                           child: Column(
@@ -292,7 +292,7 @@ class _ExperienceCardState extends State<ExperienceCard> with SingleTickerProvid
                         Container(
                           width: 1,
                           height: 40,
-                          color: Colors.white.withOpacity(0.1),
+                          color: Colors.white.withValues(alpha: (0.1 )),
                         ),
                         Expanded(
                           child: Column(
@@ -335,10 +335,10 @@ class _ExperienceCardState extends State<ExperienceCard> with SingleTickerProvid
                           vertical: 5,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.cyanAccent.withOpacity(0.1),
+                          color: Colors.cyanAccent.withValues(alpha: (0.1 )),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: Colors.cyanAccent.withOpacity(0.3),
+                            color: Colors.cyanAccent.withValues(alpha: (0.3 )),
                           ),
                         ),
                         child: Text(
@@ -360,12 +360,12 @@ class _ExperienceCardState extends State<ExperienceCard> with SingleTickerProvid
                       borderRadius: BorderRadius.circular(12),
                       gradient: LinearGradient(
                         colors: [
-                          Colors.cyanAccent.withOpacity(0.1),
-                          Colors.purpleAccent.withOpacity(0.05),
+                          Colors.cyanAccent.withValues(alpha: (0.1 )),
+                          Colors.purpleAccent.withValues(alpha: (0.05 )),
                         ],
                       ),
                       border: Border.all(
-                        color: Colors.cyanAccent.withOpacity(0.3),
+                        color: Colors.cyanAccent.withValues(alpha: (0.3 )),
                       ),
                     ),
                     child: const Padding(
@@ -429,7 +429,7 @@ class _ExperienceCardState extends State<ExperienceCard> with SingleTickerProvid
     showDialog(
       context: context,
       barrierDismissible: true,
-      barrierColor: Colors.black.withOpacity(0.85),
+      barrierColor: Colors.black.withValues(alpha: (0.85 )),
       builder: (BuildContext context) {
         return Dialog(
           backgroundColor: Colors.transparent,
@@ -464,11 +464,11 @@ class _ExperienceCardState extends State<ExperienceCard> with SingleTickerProvid
                   ],
                 ),
                 border: Border.all(
-                  color: Colors.white.withOpacity(0.1),
+                  color: Colors.white.withValues(alpha: (0.1 )),
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.5),
+                    color: Colors.black.withValues(alpha: (0.5 )),
                     blurRadius: 30,
                     spreadRadius: 5,
                   ),
@@ -490,8 +490,8 @@ class _ExperienceCardState extends State<ExperienceCard> with SingleTickerProvid
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                               colors: [
-                                Colors.cyanAccent.withOpacity(0.2),
-                                Colors.purpleAccent.withOpacity(0.1),
+                                Colors.cyanAccent.withValues(alpha: (0.2 )),
+                                Colors.purpleAccent.withValues(alpha: (0.1 )),
                               ],
                             ),
                           ),
@@ -502,7 +502,7 @@ class _ExperienceCardState extends State<ExperienceCard> with SingleTickerProvid
                                 height: 50,
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(12),
-                                  color: Colors.white.withOpacity(0.1),
+                                  color: Colors.white.withValues(alpha: (0.1 )),
                                 ),
                                 child: const Icon(
                                   Icons.work,
@@ -540,7 +540,7 @@ class _ExperienceCardState extends State<ExperienceCard> with SingleTickerProvid
                                   padding: const EdgeInsets.all(8),
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle,
-                                    color: Colors.white.withOpacity(0.1),
+                                    color: Colors.white.withValues(alpha: (0.1 )),
                                   ),
                                   child: const Icon(
                                     Icons.close,
@@ -609,10 +609,10 @@ class _ExperienceCardState extends State<ExperienceCard> with SingleTickerProvid
                                       vertical: 8,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: Colors.cyanAccent.withOpacity(0.1),
+                                      color: Colors.cyanAccent.withValues(alpha: (0.1 )),
                                       borderRadius: BorderRadius.circular(25),
                                       border: Border.all(
-                                        color: Colors.cyanAccent.withOpacity(0.3),
+                                        color: Colors.cyanAccent.withValues(alpha: (0.3 )),
                                       ),
                                     ),
                                     child: Text(
@@ -700,7 +700,7 @@ class _ExperienceCardState extends State<ExperienceCard> with SingleTickerProvid
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(12),
                                     ),
-                                    side: BorderSide(color: Colors.cyanAccent.withOpacity(0.5)),
+                                    side: BorderSide(color: Colors.cyanAccent.withValues(alpha: (0.5 ))),
                                   ),
                                   onPressed: () => Navigator.pop(context),
                                   child: const Text(
@@ -739,8 +739,8 @@ class _ExperienceCardState extends State<ExperienceCard> with SingleTickerProvid
             height: 40,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: color.withOpacity(0.15),
-              border: Border.all(color: color.withOpacity(0.5), width: 2),
+              color: color.withValues(alpha: (0.15 )),
+              border: Border.all(color: color.withValues(alpha: (0.5 )), width: 2),
             ),
             child: Icon(icon, color: color, size: 20),
           ),

@@ -67,21 +67,19 @@ class _ContactInfoCardState extends State<ContactInfoCard> {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
-                    Colors.white.withOpacity(isHovered ? 0.08 : 0.04),
-                    Colors.white.withOpacity(isHovered ? 0.04 : 0.02),
+                    Colors.white.withValues(alpha: (isHovered ? 0.08 : 0.04 )),
+                    Colors.white.withValues(alpha: (isHovered ? 0.04 : 0.02 )),
                   ],
                 ),
                 border: Border.all(
                   color: isHovered
-                      ? widget.color.withOpacity(0.6)
-                      : Colors.white.withOpacity(0.08),
+                      ? widget.color.withValues(alpha: (0.6 ))
+                      : Colors.white.withValues(alpha: (0.08 )),
                   width: isHovered ? 1.5 : 1,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: widget.color.withOpacity(
-                      isHovered ? 0.3 : 0.1 + widget.pulseAnimation.value * 0.05,
-                    ),
+                    color: widget.color.withValues(alpha: (isHovered ? 0.3 : 0.1 + widget.pulseAnimation.value * 0.05)),
                     blurRadius: isHovered ? 30 : 20,
                     spreadRadius: isHovered ? 2 : 1,
                   ),
@@ -98,12 +96,12 @@ class _ContactInfoCardState extends State<ContactInfoCard> {
                       borderRadius: BorderRadius.circular(20),
                       gradient: LinearGradient(
                         colors: [
-                          widget.color.withOpacity(isHovered ? 0.3 : 0.15),
-                          widget.color.withOpacity(isHovered ? 0.15 : 0.08),
+                          widget.color.withValues(alpha: (isHovered ? 0.3 : 0.15 )),
+                          widget.color.withValues(alpha: (isHovered ? 0.15 : 0.08 )),
                         ],
                       ),
                       border: Border.all(
-                        color: widget.color.withOpacity(isHovered ? 0.5 : 0.2),
+                        color: widget.color.withValues(alpha: (isHovered ? 0.5 : 0.2 )),
                         width: isHovered ? 2 : 1,
                       ),
                     ),
@@ -152,10 +150,11 @@ class _ContactInfoCardState extends State<ContactInfoCard> {
                   // Arrow Icon
                   AnimatedContainer(
                     duration: const Duration(milliseconds: 300),
+                    // ignore: deprecated_member_use
                     transform: Matrix4.identity()..translate(isHovered ? 8 : 0, 0),
                     child: Icon(
                       Icons.arrow_forward_rounded,
-                      color: widget.color.withOpacity(isHovered ? 1 : 0.5),
+                      color: widget.color.withValues(alpha: (isHovered ? 1 : 0.5 )),
                       size: 24,
                     ),
                   ),

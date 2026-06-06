@@ -42,7 +42,7 @@ class _ExperienceScreenState extends State<ExperienceScreen> with TickerProvider
     showDialog(
       context: context,
       barrierDismissible: true,
-      barrierColor: Colors.black.withOpacity(0.85),
+      barrierColor: Colors.black.withValues(alpha: (0.85 )),
       builder: (BuildContext context) {
         return Dialog(
           backgroundColor: Colors.transparent,
@@ -162,7 +162,7 @@ class _ExperienceScreenState extends State<ExperienceScreen> with TickerProvider
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [
-                      color.withOpacity(0.15),
+                      color.withValues(alpha: (0.15 )),
                       Colors.transparent,
                     ],
                   ),
@@ -176,7 +176,7 @@ class _ExperienceScreenState extends State<ExperienceScreen> with TickerProvider
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 colors: [
-                  color.withOpacity(0.15),
+                  color.withValues(alpha: (0.15 )),
                   Colors.transparent,
                 ],
               ),
@@ -220,10 +220,10 @@ class _ExperienceScreenState extends State<ExperienceScreen> with TickerProvider
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [Colors.cyanAccent.withOpacity(0.2), Colors.blueAccent.withOpacity(0.1)],
+              colors: [Colors.cyanAccent.withValues(alpha: (0.2 )), Colors.blueAccent.withValues(alpha: (0.1 ))],
             ),
             borderRadius: BorderRadius.circular(50),
-            border: Border.all(color: Colors.cyanAccent.withOpacity(0.3)),
+            border: Border.all(color: Colors.cyanAccent.withValues(alpha: (0.3 ))),
           ),
           child: const Row(
             mainAxisSize: MainAxisSize.min,
@@ -297,27 +297,26 @@ class _ExperienceScreenState extends State<ExperienceScreen> with TickerProvider
               duration: const Duration(milliseconds: 300),
               margin: const EdgeInsets.only(bottom: 24),
               transform: Matrix4.identity()
-                ..translate(isHovered ? 8.0 : 0.0, isHovered ? -4.0 : 0.0),
+                // ignore: deprecated_member_use
+                ..translate(0.0, 0.0),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(20),
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
-                    Colors.white.withOpacity(isHovered ? 0.08 : 0.04),
-                    Colors.white.withOpacity(isHovered ? 0.04 : 0.02),
+                    Colors.white.withValues(alpha: (0.04 )),
+                    Colors.white.withValues(alpha: (0.02 )),
                   ],
                 ),
                 border: Border.all(
-                  color: isHovered
-                      ? Colors.cyanAccent.withOpacity(0.5)
-                      : Colors.white.withOpacity(0.08),
-                  width: isHovered ? 1.5 : 1,
+                  color: Colors.white.withValues(alpha: (0.08 )),
+                  width: 1,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.cyanAccent.withOpacity(isHovered ? 0.15 : 0),
-                    blurRadius: isHovered ? 24 : 0,
+                    color: Colors.cyanAccent.withValues(alpha: (0 )),
+                    blurRadius: 0,
                     offset: const Offset(0, 8),
                   ),
                 ],
@@ -352,18 +351,18 @@ class _ExperienceScreenState extends State<ExperienceScreen> with TickerProvider
         shape: BoxShape.circle,
         gradient: LinearGradient(
           colors: [
-            Colors.cyanAccent.withOpacity(isHovered ? 0.3 : 0.2),
-            Colors.blueAccent.withOpacity(isHovered ? 0.2 : 0.1),
+            Colors.cyanAccent.withValues(alpha: (isHovered ? 0.3 : 0.2 )),
+            Colors.blueAccent.withValues(alpha: (isHovered ? 0.2 : 0.1 )),
           ],
         ),
         border: Border.all(
-          color: Colors.cyanAccent.withOpacity(isHovered ? 0.8 : 0.4),
+          color: Colors.cyanAccent.withValues(alpha: (isHovered ? 0.8 : 0.4 )),
           width: 2,
         ),
       ),
       child: Icon(
         Icons.work_outline,
-        color: Colors.cyanAccent.withOpacity(isHovered ? 1 : 0.7),
+        color: Colors.cyanAccent.withValues(alpha: (isHovered ? 1 : 0.7 )),
         size: 24,
       ),
     );
@@ -377,7 +376,7 @@ class _ExperienceScreenState extends State<ExperienceScreen> with TickerProvider
         height: 80,
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [Colors.white.withOpacity(0.1), Colors.white.withOpacity(0.05)],
+            colors: [Colors.white.withValues(alpha: (0.1 )), Colors.white.withValues(alpha: (0.05 ))],
           ),
         ),
         child: Image.asset(
@@ -411,7 +410,7 @@ class _ExperienceScreenState extends State<ExperienceScreen> with TickerProvider
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
-                color: Colors.cyanAccent.withOpacity(0.15),
+                color: Colors.cyanAccent.withValues(alpha: (0.15 )),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
@@ -437,7 +436,7 @@ class _ExperienceScreenState extends State<ExperienceScreen> with TickerProvider
         Text(
           exp.description,
           style: TextStyle(
-            color: Colors.white.withOpacity(0.6),
+            color: Colors.white.withValues(alpha: (0.6 )),
             fontSize: 13,
             height: 1.5,
           ),
@@ -452,9 +451,9 @@ class _ExperienceScreenState extends State<ExperienceScreen> with TickerProvider
             return Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.05),
+                color: Colors.white.withValues(alpha: (0.05 )),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.white.withOpacity(0.1)),
+                border: Border.all(color: Colors.white.withValues(alpha: (0.1 ))),
               ),
               child: Text(
                 tech,
@@ -477,7 +476,7 @@ class _ExperienceScreenState extends State<ExperienceScreen> with TickerProvider
       height: 36,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: Colors.white.withOpacity(isHovered ? 0.1 : 0.05),
+        color: Colors.white.withValues(alpha: (isHovered ? 0.1 : 0.05 )),
       ),
       child: Icon(
         Icons.arrow_forward_rounded,
@@ -516,11 +515,11 @@ class _ExperienceScreenState extends State<ExperienceScreen> with TickerProvider
                     ],
                   ),
                   border: Border.all(
-                    color: Colors.white.withOpacity(0.1),
+                    color: Colors.white.withValues(alpha: (0.1 )),
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.5),
+                      color: Colors.black.withValues(alpha: (0.5 )),
                       blurRadius: 30,
                       spreadRadius: 5,
                     ),
@@ -560,8 +559,8 @@ class _ExperienceScreenState extends State<ExperienceScreen> with TickerProvider
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                Colors.cyanAccent.withOpacity(0.3),
-                Colors.blueAccent.withOpacity(0.1),
+                Colors.cyanAccent.withValues(alpha: (0.3 )),
+                Colors.blueAccent.withValues(alpha: (0.1 )),
               ],
             ),
           ),
@@ -571,11 +570,11 @@ class _ExperienceScreenState extends State<ExperienceScreen> with TickerProvider
               height: 120,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: (0.1 )),
                 border: Border.all(color: Colors.cyanAccent, width: 3),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.cyanAccent.withOpacity(0.3),
+                    color: Colors.cyanAccent.withValues(alpha: (0.3 )),
                     blurRadius: 20,
                     spreadRadius: 5,
                   ),
@@ -599,8 +598,8 @@ class _ExperienceScreenState extends State<ExperienceScreen> with TickerProvider
           child: Container(
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: Colors.black.withOpacity(0.6),
-              border: Border.all(color: Colors.white.withOpacity(0.2)),
+              color: Colors.black.withValues(alpha: (0.6 )),
+              border: Border.all(color: Colors.white.withValues(alpha: (0.2 ))),
             ),
             child: IconButton(
               icon: const Icon(Icons.close, color: Colors.white, size: 20),
@@ -650,9 +649,9 @@ class _ExperienceScreenState extends State<ExperienceScreen> with TickerProvider
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
-                  color: Colors.cyanAccent.withOpacity(0.15),
+                  color: Colors.cyanAccent.withValues(alpha: (0.15 )),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: Colors.cyanAccent.withOpacity(0.3)),
+                  border: Border.all(color: Colors.cyanAccent.withValues(alpha: (0.3 ))),
                 ),
                 child: Text(
                   exp.duration,
@@ -706,10 +705,10 @@ class _ExperienceScreenState extends State<ExperienceScreen> with TickerProvider
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [Colors.cyanAccent.withOpacity(0.1), Colors.blueAccent.withOpacity(0.05)],
+                    colors: [Colors.cyanAccent.withValues(alpha: (0.1 )), Colors.blueAccent.withValues(alpha: (0.05 ))],
                   ),
                   borderRadius: BorderRadius.circular(25),
-                  border: Border.all(color: Colors.cyanAccent.withOpacity(0.3)),
+                  border: Border.all(color: Colors.cyanAccent.withValues(alpha: (0.3 ))),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -778,7 +777,7 @@ class _ExperienceScreenState extends State<ExperienceScreen> with TickerProvider
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    side: BorderSide(color: Colors.cyanAccent.withOpacity(0.5)),
+                    side: BorderSide(color: Colors.cyanAccent.withValues(alpha: (0.5 ))),
                   ),
                   onPressed: () async {
                     final uri = Uri.parse(exp.url);
@@ -808,7 +807,7 @@ class _ExperienceScreenState extends State<ExperienceScreen> with TickerProvider
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    side: BorderSide(color: Colors.white.withOpacity(0.3)),
+                    side: BorderSide(color: Colors.white.withValues(alpha: (0.3 ))),
                   ),
                   onPressed: () {
                     Navigator.pop(context);

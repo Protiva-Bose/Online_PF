@@ -19,9 +19,9 @@ class Footer extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
             gradient: LinearGradient(
-              colors: [Colors.white.withOpacity(0.03), Colors.white.withOpacity(0.01)],
+              colors: [Colors.white.withValues(alpha: (0.03 )), Colors.white.withValues(alpha: (0.01 ))],
             ),
-            border: Border.all(color: Colors.white.withOpacity(0.05)),
+            border: Border.all(color: Colors.white.withValues(alpha: (0.05 ))),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -32,38 +32,7 @@ class Footer extends StatelessWidget {
                   color: Colors.white38,
                   fontSize: 14,
                 ),
-              ),
-              MouseRegion(
-                cursor: SystemMouseCursors.click,
-                child: GestureDetector(
-                  onTap: onContactTap,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(50),
-                      gradient: LinearGradient(
-                        colors: [Colors.cyanAccent.withOpacity(0.2), Colors.purpleAccent.withOpacity(0.1)],
-                      ),
-                      border: Border.all(color: Colors.cyanAccent.withOpacity(0.3)),
-                    ),
-                    child: const Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.email, color: Colors.cyanAccent, size: 16),
-                        SizedBox(width: 8),
-                        Text(
-                          "Contact Me",
-                          style: TextStyle(
-                            color: Colors.cyanAccent,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
+              )
             ],
           ),
         ),
